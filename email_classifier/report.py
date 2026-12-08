@@ -24,11 +24,17 @@ def build_report(results: list[Classification], today: date | None = None) -> st
         lines += [f"## {level.value} ({len(group)})", ""]
         for result in group:
             lines.append(f"- **{result.email.subject}** - {result.email.sender}")
-            lines.append(f"  - {result.email.snippet}")
             lines.append(f"  - Why: {result.reason}")
-            lines.extend(f"  - {point}" for point in result.key_points)
+            if result.key_points:
+                lines.append("  - Key points:")
+                lines.extend(f"    - {point}" for point in result.key_points)
+            else:
+                lines.append(f"  - {result.email.snippet}")
             if result.draft_reply:
-                lines.append(f"  - Draft reply: {result.draft_reply}")
+                lines.append("  - Draft reply:")
+                lines.append("")
+                lines.extend(f"    > {line}".rstrip() for line in result.draft_reply.splitlines())
+                lines.append("")
         lines.append("")
     return "\n".join(lines)
 
