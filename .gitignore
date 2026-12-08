@@ -1,0 +1,11 @@
+# Credenciales y tokens: nunca subir al repositorio
+credentials.json
+token.json
+.env
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+reports/
+.pytest_cache/

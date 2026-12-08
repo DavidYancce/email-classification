@@ -1,0 +1,62 @@
+[
+  {
+    "id": "msg-001",
+    "thread_id": "thr-001",
+    "sender": "Laura Gomez <laura.gomez@example.com>",
+    "subject": "URGENT: Q4 budget approval needed today",
+    "date": "Tue, 08 Dec 2026 07:12:00 -0500",
+    "snippet": "Hi, finance needs your sign-off on the Q4 budget before 5 PM today or the purchase orders will be delayed.",
+    "body": "Hi,\n\nFinance needs your sign-off on the Q4 budget before 5 PM today or the purchase orders will be delayed. The spreadsheet is attached.\n\nThanks,\nLaura",
+    "label_ids": ["UNREAD", "INBOX", "IMPORTANT"]
+  },
+  {
+    "id": "msg-002",
+    "thread_id": "thr-002",
+    "sender": "Carlos Ruiz <carlos.ruiz@example.com>",
+    "subject": "Client meeting notes - Acme Corp",
+    "date": "Mon, 07 Dec 2026 18:40:00 -0500",
+    "snippet": "Sharing the notes from today's call with Acme. They want a revised proposal by Friday.",
+    "body": "Hi team,\n\nSharing the notes from today's call with Acme. They want a revised proposal by Friday with updated pricing for the support tier.\n\nCarlos",
+    "label_ids": ["UNREAD", "INBOX", "IMPORTANT"]
+  },
+  {
+    "id": "msg-003",
+    "thread_id": "thr-003",
+    "sender": "Weekly Tech Digest <newsletter@techdigest.example.com>",
+    "subject": "This week in AI: 10 stories you missed",
+    "date": "Mon, 07 Dec 2026 09:00:00 -0500",
+    "snippet": "Top stories this week: new open models, chip shortages and more.",
+    "body": "Top stories this week: new open models, chip shortages and more.",
+    "label_ids": ["UNREAD", "INBOX", "CATEGORY_PROMOTIONS"]
+  },
+  {
+    "id": "msg-004",
+    "thread_id": "thr-004",
+    "sender": "GitHub <noreply@github.example.com>",
+    "subject": "[repo] New comment on issue #42",
+    "date": "Tue, 08 Dec 2026 06:05:00 -0500",
+    "snippet": "dev-user commented: I can reproduce this on the latest build.",
+    "body": "dev-user commented: I can reproduce this on the latest build.",
+    "label_ids": ["UNREAD", "INBOX", "CATEGORY_UPDATES"]
+  },
+  {
+    "id": "msg-005",
+    "thread_id": "thr-005",
+    "sender": "Ana Torres <ana.torres@example.com>",
+    "subject": "Lunch on Thursday?",
+    "date": "Mon, 07 Dec 2026 20:15:00 -0500",
+    "snippet": "Are you free for lunch on Thursday? I'd like to catch up about the new project.",
+    "body": "Hey! Are you free for lunch on Thursday? I'd like to catch up about the new project.\n\nAna",
+    "label_ids": ["UNREAD", "INBOX"]
+  },
+  {
+    "id": "msg-006",
+    "thread_id": "thr-006",
+    "sender": "IT Support <it-support@example.com>",
+    "subject": "Password expires soon - action required by deadline",
+    "date": "Tue, 08 Dec 2026 05:30:00 -0500",
+    "snippet": "Your corporate password expires on Dec 10. Please change it before the deadline to avoid losing access.",
+    "body": "Your corporate password expires on Dec 10. Please change it before the deadline to avoid losing access.",
+    "label_ids": ["UNREAD", "INBOX"]
+  }
+]
