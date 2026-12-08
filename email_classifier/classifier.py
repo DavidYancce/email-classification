@@ -1,7 +1,7 @@
-"""Importance classification.
+"""Rule-based importance classification.
 
-This is a rule-based placeholder. The next milestone replaces `classify` with an
-LLM call that returns importance, a reason, key points and a draft reply.
+Used offline (`--classifier rules`) and as the fallback when the LLM classifier
+(llm_classifier.py) cannot classify an email.
 """
 from __future__ import annotations
 

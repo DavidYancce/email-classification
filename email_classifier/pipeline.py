@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
+from typing import Callable
 
 from .classifier import classify
-from .models import Classification
+from .models import Classification, Email
 from .report import build_report, save_report
 from .sources import EmailSource
 
@@ -18,11 +19,12 @@ def run(
     max_emails: int,
     reports_dir: Path,
     apply_labels: bool = True,
+    classify_fn: Callable[[Email], Classification] = classify,
 ) -> tuple[list[Classification], Path]:
     emails = source.list_unread(query, max_emails)
     logger.info("Unread emails found: %d", len(emails))
 
-    results = [classify(email) for email in emails]
+    results = [classify_fn(email) for email in emails]
     for result in results:
         logger.info("[%-9s] %s (%s)", result.importance.value,
                     result.email.subject[:70], result.email.sender)

@@ -1,4 +1,5 @@
-"""Command-line entry point: python -m email_classifier [--sample FILE] [--dry-run]"""
+"""Command-line entry point:
+python -m email_classifier [--sample FILE] [--dry-run] [--classifier llm|rules]"""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +7,7 @@ import logging
 from pathlib import Path
 
 from . import pipeline
+from .classifier import classify
 from .config import load_settings
 from .sources import EmailSource, SampleEmailSource
 
@@ -16,6 +18,9 @@ def parse_args() -> argparse.Namespace:
                         help="Read emails from a JSON sample file instead of Gmail.")
     parser.add_argument("--dry-run", action="store_true",
                         help="Classify and write the summary without applying Gmail labels.")
+    parser.add_argument("--classifier", choices=("llm", "rules"),
+                        help="llm: DeepSeek classifies, summarizes and drafts replies; "
+                             "rules: offline keyword rules (default: CLASSIFIER in .env, else llm).")
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable debug logging.")
     return parser.parse_args()
 
@@ -36,12 +41,20 @@ def main() -> None:
 
         source = GmailClient(build_gmail_service(settings))
 
+    classify_fn = classify
+    if (args.classifier or settings.classifier) == "llm":
+        from .llm_classifier import LLMClassifier, build_client
+
+        classify_fn = LLMClassifier(build_client(settings.deepseek_api_key),
+                                    model=settings.llm_model, effort=settings.llm_effort)
+
     pipeline.run(
         source,
         query=settings.query,
         max_emails=settings.max_emails,
         reports_dir=settings.reports_dir,
         apply_labels=not args.dry_run,
+        classify_fn=classify_fn,
     )
 
 
