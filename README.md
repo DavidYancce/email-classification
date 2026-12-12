@@ -143,4 +143,4 @@ Issues found, how they were diagnosed and how they were fixed:
 - [x] Offline sample mode and tests
 - [x] LLM classification with key points and draft replies
 - [ ] Schedule the daily run (Windows Task Scheduler / cron)
-- [ ] Presentation (5-10 slides) with architecture, LLM usage, debugging and results
+- [x] Presentation (5-10 slides) with architecture, LLM usage, debugging and results: [docs/email-triage-presentation.pptx](docs/email-triage-presentation.pptx)
